@@ -28,8 +28,8 @@ interface TaskListProps {
 
 export default function TaskList({ tasks, onStartDownload }: TaskListProps) {
   return (
-    <div className="space-y-4">
-      <AnimatePresence initial={false}>
+    <div className="flex flex-col gap-4">
+      <AnimatePresence mode="popLayout" initial={false}>
         {tasks.map((task) => (
           <TaskCard
             key={task.id}

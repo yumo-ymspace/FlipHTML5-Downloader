@@ -323,17 +323,20 @@ export default function FlipDownloaderClient() {
 
   if (!mounted) {
     return (
-      <div className="p-4 md:p-6 bg-white/50 rounded-3xl min-h-[120px] animate-pulse border border-[var(--color-border-light)]" />
+      <div className="rounded-2xl sm:rounded-3xl border border-white/80 bg-white/75 p-3 sm:p-4 md:p-5 shadow-lg backdrop-blur-xl">
+        <div className="h-[60px] sm:h-[76px] w-full rounded-xl sm:rounded-2xl skeleton" />
+        <div className="mx-auto mt-3 h-3 w-56 rounded-full skeleton" />
+      </div>
     );
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-7">
       {/* Input Card */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
       >
         <UrlInput
           value={urlInput}
@@ -344,27 +347,26 @@ export default function FlipDownloaderClient() {
 
       {/* Dynamic Task List */}
       {tasks.length > 0 && (
-        <div className="text-xs sm:text-sm text-[var(--color-text-muted)] mb-4 flex items-center gap-2">
-          <svg
-            className="w-4 h-4 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:px-1"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <span>
-            You can add new tasks without waiting for current downloads to
-            complete.
-          </span>
-        </div>
+            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[var(--color-text)]">
+              Conversions
+            </span>
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-pastel-lavender)] px-1.5 text-[10px] font-bold tabular-nums text-[#5c4bc4]">
+              {tasks.length}
+            </span>
+            <span className="text-xs sm:text-[13px] text-[var(--color-text-muted)]">
+              Add more links anytime — each one converts on its own.
+            </span>
+          </motion.div>
+          <TaskList tasks={tasks} onStartDownload={startDownload} />
+        </>
       )}
-      <TaskList tasks={tasks} onStartDownload={startDownload} />
     </div>
   );
 }

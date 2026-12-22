@@ -8,41 +8,65 @@ interface UrlInputProps {
   onSubmit: () => void;
 }
 
+const EXAMPLE_URL =
+  "https://fliphtml5.com/REZIDE/The-Glasshouse_merged/The_Glasshouse/";
+
 export default function UrlInput({ value, onChange, onSubmit }: UrlInputProps) {
+  const hasValue = value.trim().length > 0;
+
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-6 shadow-lg border border-[var(--color-border-light)] mb-6 sm:mb-8">
-      <div className="relative group">
-        <div className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
-          <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
+    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 shadow-[0_18px_40px_-24px_rgba(52,45,74,0.28)] p-3 sm:p-4 md:p-5 transition-shadow duration-300 focus-within:shadow-[0_24px_54px_-22px_rgba(238,106,60,0.35)]">
+      {/* Pastel gradient hairline */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#ffb38a] via-[#c9b8ff] to-[#9fe3d0]"
+      />
+      {/* Soft corner wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--color-pastel-lavender)] opacity-55 blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -left-16 h-40 w-40 rounded-full bg-[var(--color-pastel-mint)] opacity-45 blur-2xl"
+      />
+
+      <div className="relative flex items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-[var(--color-bg)]/85 border-2 border-[var(--color-border-light)] focus-within:bg-white focus-within:border-[var(--color-primary)]/35 transition-colors duration-200">
+        <div className="pl-2.5 sm:pl-4">
+          <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-peach)] text-[var(--color-primary-dark)]">
+            <BookOpen className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+          </div>
         </div>
         <input
           type="text"
           placeholder="Paste FlipHTML5 book URL here..."
-          className="w-full pl-11 sm:pl-14 pr-14 sm:pr-16 py-4 sm:py-5 md:py-6 bg-[var(--color-bg)] border-2 border-[var(--color-border-light)] rounded-xl sm:rounded-2xl focus:bg-white focus:border-[var(--color-primary)]/40 focus:ring-4 focus:ring-[var(--color-primary)]/10 transition-all outline-none text-sm sm:text-base md:text-lg font-body"
+          aria-label="FlipHTML5 book URL"
+          className="flex-1 min-w-0 bg-transparent py-4 sm:py-5 pr-1 text-sm sm:text-base md:text-lg font-body text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] outline-none border-none focus:outline-none"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && onSubmit()}
         />
         <button
           onClick={onSubmit}
-          disabled={!value}
-          className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2   md:bg-gradient-to-br md:from-[var(--color-primary)] md:to-[var(--color-primary-dark)] text-[var(--color-primary)] md:text-white rounded-full sm:rounded-xl flex items-center justify-center hover:shadow-lg hover:scale-105 transition-all active:scale-95 disabled:opacity-30 disabled:grayscale disabled:hover:scale-100 w-12 aspect-square"
+          disabled={!hasValue}
+          aria-label="Convert to PDF"
+          className="group/btn relative mr-2 sm:mr-3 flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white shadow-[0_8px_20px_-8px_rgba(238,106,60,0.8)] transition-all duration-200 hover:brightness-105 active:scale-95 disabled:opacity-35 disabled:grayscale disabled:shadow-none disabled:active:scale-100"
         >
-          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+          <ArrowRight
+            className="h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+            aria-hidden="true"
+          />
         </button>
       </div>
-      <p className="mt-2 sm:mt-3 text-[10px] sm:text-xs text-[var(--color-text-muted)] text-center px-2">
-        Example:{" "}
+
+      <p className="relative mt-2.5 sm:mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] sm:text-xs text-[var(--color-text-muted)] text-center px-2">
+        <span>Try an example:</span>
         <button
           type="button"
-          onClick={() =>
-            onChange(
-              "https://fliphtml5.com/REZIDE/The-Glasshouse_merged/The_Glasshouse/",
-            )
-          }
-          className="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] hover:underline transition-colors cursor-pointer break-all"
+          onClick={() => onChange(EXAMPLE_URL)}
+          className="max-w-full truncate rounded-full bg-[var(--color-pastel-butter)]/70 px-2.5 py-1 sm:py-0.5 text-[var(--color-primary-dark)] hover:bg-[var(--color-pastel-butter)] transition-colors cursor-pointer font-medium"
         >
-          https://fliphtml5.com/REZIDE/The-Glasshouse_merged/The_Glasshouse/
+          {EXAMPLE_URL}
         </button>
       </p>
     </div>

@@ -1,137 +1,43 @@
-# Fliphtml5 Downloader
+# FlipHTML5 Downloader
 
-An elegant online tool that converts FlipHTML5 publications into high-quality PDF files.
+Turn any FlipHTML5 flipbook into a high-quality PDF — free, fast, and right in your browser.
 
-**[Try Online](https://fliphtml5downloader.com/)**
+**[Try it online](https://fliphtml5downloader.com/)**
 
-Contact: [yumo@ymspace.dev](mailto:yumo@ymspace.dev)
+## What it does
 
-## Features
+Paste a FlipHTML5 link and get a print-ready PDF in seconds. No account, no installs, no watermarks.
 
-- **URL Parsing**: Automatically detect and parse FlipHTML5 links
-- **PDF Generation**: Convert flipbook pages into beautifully formatted PDF documents
-- **Batch Support**: Handle multiple download tasks simultaneously
-- **ZIP Compatibility**: Support for ZIP-compressed page resources
-- **Discovery**: Browse popular publications downloaded by the community
-- **Reading Progress**: Automatically save and restore your reading position using IndexedDB
-- **Reading History**: Track and manage all your recently read books with progress indicators
+- **Simple** — paste a link, click convert, download your PDF
+- **Free** — unlimited downloads with no sign-up
+- **Batch-friendly** — queue several links at once; each converts independently
+- **High quality** — keeps original page dimensions and crisp image quality
+- **Private** — pages are assembled into the PDF in your browser
+- **Any device** — works on desktop, tablet, and mobile
 
-## Tech Stack
+## How to use
 
-### Frontend
+1. Copy the URL of a FlipHTML5 flipbook (e.g. `https://fliphtml5.com/REZIDE/The-Glasshouse_merged/The_Glasshouse/`)
+2. Paste it into the box on the homepage
+3. Click the arrow button and wait for the progress bar to finish
+4. Click **Download PDF**
 
-- **Next.js 15** - React framework
-- **Tailwind CSS 4** - Styling system
-- **Framer Motion** - Animations
-- **Lucide React** - Icon library
-- **jsPDF** - PDF generation
+That's it. Your last few conversions are remembered on your device, so you can pick up where you left off after a refresh.
 
-### Backend & Data
+## Questions?
 
-- **Neon** - Serverless PostgreSQL
-- **Drizzle ORM** - Database ORM
+Check the [FAQ](https://fliphtml5downloader.com/qa) for common questions and troubleshooting tips, or email us at [yumo@ymspace.dev](mailto:yumo@ymspace.dev).
 
-## How It Works
+## Development
 
-### Decryption Process
-
-The tool decrypts FlipHTML5's encrypted configuration data through a three-phase process:
-
-**1. Script Loading**
-
-```typescript
-await loadScript(
-  "https://static.fliphtml5.com/resourceFiles/html5_templates/js/jquery-4.0.0.min.js",
-);
-await loadScript(
-  "https://static.fliphtml5.com/resourceFiles/html5_templates/js/deString.js",
-);
-```
-
-Loads FlipHTML5's official jQuery and decryption engine scripts.
-
-**2. Engine Initialization**
-Waits for three global variables via polling:
-
-- `window.allocateUTF8` - Allocates UTF-8 string memory
-- `window.Module._DeString` - Main decryption function
-- `window.UTF8ToString` - Converts memory pointer to JavaScript string
-
-**3. Decryption Execution**
-
-```typescript
-const q = window.allocateUTF8(encrypted); // Write encrypted string to WASM memory
-const p = window.Module._DeString(q); // Call decryption function
-let y = window.UTF8ToString(p); // Read decrypted result
-// Truncate to last "]" to remove trailing garbage
-resolve(JSON.parse(y)); // Parse as JSON
-```
-
-The encryption uses byte-inversion algorithms in the WASM module. Decrypted data contains `fliphtml5_pages` configuration with page URLs and metadata.
-
-## Project Structure
-
-```
-├── app/                    # Next.js App Router
-│   ├── api/               # API routes
-│   │   └── books/        # Book-related APIs
-│   └── page.tsx          # Home page
-├── components/            # React components
-│   ├── FlipDownloaderClient.tsx   # Downloader core component
-│   ├── BookListClient.tsx         # Book list component
-│   └── ...
-├── lib/                   # Core logic
-│   ├── decryption.ts      # Page decryption
-│   ├── pdf-handler.ts    # PDF handling
-│   ├── actions.ts        # Server actions
-│   ├── reading-progress-db.ts  # IndexedDB for reading progress
-│   └── db/               # Database configuration
-├── hooks/                 # Custom Hooks
-└── public/                # Static assets
-```
-
-## Quick Start
-
-### Requirements
-
-- Node.js 20+
-- pnpm 8+
-
-### Installation
+For contributors: this is a Next.js app (React, Tailwind CSS, Motion).
 
 ```bash
 pnpm install
-```
-
-### Environment Configuration
-
-Copy `.env.example` to `.env` and configure:
-
-```env
-DATABASE_URL=your_neon_database_url
-```
-
-### Development
-
-```bash
 pnpm dev
 ```
 
-Visit http://localhost:3000
-
-### Build
-
-```bash
-pnpm build
-pnpm start
-```
-
-## Usage
-
-1. Paste a FlipHTML5 link into the input box on the home page
-2. Click the download button to start conversion
-3. Wait for processing to complete, PDF will download automatically
-4. Browse popular publications downloaded by other users below
+Then open http://localhost:10022. `pnpm build` creates a production build.
 
 ## License
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions - FlipHTML5 Downloader",
@@ -15,15 +16,30 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
+    <div className="relative min-h-screen bg-[var(--color-bg)] overflow-x-hidden">
       {/* Background gradient mesh */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden gradient-mesh" />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none overflow-hidden"
+      >
+        <div className="orb -left-24 top-24 h-64 w-64 bg-[var(--color-pastel-sky)]" />
+        <div className="orb -right-24 top-40 h-72 w-72 bg-[var(--color-pastel-lavender)] animate-float-slower" />
+        <div className="orb bottom-16 left-1/4 h-56 w-56 bg-[var(--color-pastel-peach)] opacity-35" />
+      </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-4">
-            Terms and Conditions
+        <div className="mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-[var(--color-text-secondary)] shadow-sm backdrop-blur-sm mb-4">
+            <FileText
+              className="h-3.5 w-3.5 text-[var(--color-primary)]"
+              aria-hidden="true"
+            />
+            Legal · Terms
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-3">
+            Terms and <span className="text-gradient">Conditions</span>
           </h1>
           <p className="text-[var(--color-text-muted)] text-sm">
             Last updated: April 28, 2026
@@ -31,7 +47,8 @@ export default function TermsAndConditionsPage() {
         </div>
 
         {/* Content */}
-        <div className="prose prose-lg max-w-none">
+        <div className="rounded-3xl border border-white/80 bg-white/80 backdrop-blur-sm p-5 sm:p-8 md:p-10 shadow-[0_20px_50px_-34px_rgba(52,45,74,0.4)]">
+          <div className="prose prose-lg max-w-none">
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-[var(--color-text)] mb-4">
               1. Acceptance of Terms
@@ -200,6 +217,7 @@ export default function TermsAndConditionsPage() {
               Website: https://ymspace.dev
             </p>
           </section>
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,29 @@
 import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Source_Sans_3, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css"; // Global styles
 import LayoutShell from "@/components/LayoutShell";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700"],
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-source-sans",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
+  weight: ["400", "500"],
+});
 
 export const metadata: Metadata = {
   title: {
@@ -71,7 +93,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#e85d26",
+  themeColor: "#ee6a3c",
 };
 
 export default function RootLayout({
@@ -80,7 +102,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${playfair.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <meta
           name="google-site-verification"
@@ -92,14 +118,23 @@ export default function RootLayout({
           name="impact-site-verification"
           content="2c7610d2-20d5-4076-a41b-53e2718927f6"
         />
-        
       </head>
       <body
         suppressHydrationWarning
         className="bg-[var(--color-bg)] font-body antialiased flex flex-col min-h-screen"
       >
         <LayoutShell>{children}</LayoutShell>
-        <Toaster position="top-center" richColors />
+        <Toaster
+          position="top-center"
+          richColors
+          toastOptions={{
+            style: {
+              borderRadius: "16px",
+              border: "1px solid var(--color-border)",
+              boxShadow: "var(--shadow-lg)",
+            },
+          }}
+        />
       </body>
     </html>
   );
