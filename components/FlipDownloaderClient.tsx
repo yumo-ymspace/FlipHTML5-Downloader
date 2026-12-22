@@ -6,10 +6,9 @@ import { motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { getBlob, extractPdfPages, isZipUrl } from "@/lib/pdf-handler";
-import { extractIdsFromUrl, loadBookConfig } from "@/hooks/useBookConfig";
+import { extractIdsFromUrl, loadBookConfig } from "@/lib/book-config";
 import UrlInput from "./UrlInput";
 import TaskList from "./TaskList";
-import { getAndClearPendingDownloadUrl } from "@/lib/download-storage";
 
 interface DownloadTask {
   id: string;
@@ -25,7 +24,6 @@ interface DownloadTask {
   pdfBlobUrl?: string;
   id1?: string;
   id2?: string;
-  canReadOnline?: boolean;
 }
 
 // 任务持久化：只存可序列化的字段（jsPDF 实例与 blob URL 刷新后必然失效）。
@@ -75,26 +73,14 @@ async function asyncPool<T, R>(
   return Promise.all(ret);
 }
 
-export default function FlipDownloaderClient({
-  initialUrl,
-  autoStart = true,
-}: {
-  initialUrl?: string;
-  autoStart?: boolean;
-}) {
-  // Read pending URL from localStorage IMMEDIATELY (before first render)
-  // This ensures we catch it even on client-side navigation
-  const pendingUrlFromStorage =
-    typeof window !== "undefined" ? getAndClearPendingDownloadUrl() : null;
-
+export default function FlipDownloaderClient() {
   const [mounted, setMounted] = useState(false);
-  const [urlInput, setUrlInput] = useState(pendingUrlFromStorage || "");
+  const [urlInput, setUrlInput] = useState("");
   const [tasks, setTasks] = useState<DownloadTask[]>(() =>
     typeof window !== "undefined" ? loadSavedTasks() : [],
   );
   const searchParams = useSearchParams();
   const initialUrlProcessed = React.useRef(false);
-  const pendingUrlRef = React.useRef<string | null>(pendingUrlFromStorage);
 
   const updateTask = useCallback(
     (id: string, updates: Partial<DownloadTask>) => {
@@ -104,10 +90,6 @@ export default function FlipDownloaderClient({
     },
     [],
   );
-
-  const removeTask = useCallback((id: string) => {
-    setTasks((prev) => prev.filter((t) => t.id !== id));
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setMounted(true), 0);
@@ -131,7 +113,6 @@ export default function FlipDownloaderClient({
           errorMessage: t.errorMessage,
           id1: t.id1,
           id2: t.id2,
-          canReadOnline: t.canReadOnline,
         }));
       localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(slim));
     } catch {
@@ -166,35 +147,6 @@ export default function FlipDownloaderClient({
         img.onerror = () => reject(new Error(`Failed to load: ${imgUrl}`));
         img.src = imgUrl;
       });
-    },
-    [],
-  );
-
-  const recordDownloadSuccess = useCallback(
-    async (
-      id1: string,
-      id2: string,
-      title: string,
-      thumbnail: string,
-      pageCount: number,
-      description?: string,
-    ) => {
-      try {
-        await fetch("/api/books/record", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id1,
-            id2,
-            title,
-            thumbnail,
-            pageCount,
-            description,
-          }),
-        });
-      } catch (e) {
-        console.error("Failed to record download in database");
-      }
     },
     [],
   );
@@ -237,8 +189,6 @@ export default function FlipDownloaderClient({
           pages: pageData,
           imageUrls,
           bookTitle,
-          bookDescription,
-          firstPageThumb,
           isEncryptionBook,
         } = await loadBookConfig(ids.id1, ids.id2);
 
@@ -268,19 +218,6 @@ export default function FlipDownloaderClient({
           totalPages: pageData.length,
           title: bookTitle,
         });
-
-        // Record success in DB as soon as config is parsed
-        await recordDownloadSuccess(
-          ids.id1,
-          ids.id2,
-          bookTitle,
-          firstPageThumb || "",
-          pageData.length,
-          bookDescription,
-        );
-
-        // 记录成功后，启用在线阅读按钮
-        updateTask(taskId, { canReadOnline: true });
 
         let validResults: Array<{ data: string; w: number; h: number }> = [];
         let completed = 0;
@@ -366,62 +303,23 @@ export default function FlipDownloaderClient({
         updateTask(taskId, { status: "error", errorMessage: err.message });
       }
     },
-    [
-      extractIds,
-      fetchImageWithMeta,
-      recordDownloadSuccess,
-      updateTask,
-      getBlob,
-      extractPdfPages,
-      isZipUrl,
-    ],
+    [extractIds, fetchImageWithMeta, updateTask],
   );
 
-  // 支付相关恢复流程已随付费墙一并移除。
-
+  // Auto-start a conversion when arriving with ?url=... (e.g. shared links).
+  // On refresh this re-runs: reuse the restored task for the same URL
+  // instead of creating a duplicate card.
   useEffect(() => {
-    // Priority 1: localStorage pending URL (already read during component init)
-    const pendingUrl = pendingUrlRef.current;
+    const urlParam = searchParams.get("url");
 
-    // Priority 2: URL searchParams (for backward compatibility)
-    const urlParam = searchParams.get("url") || initialUrl;
-
-    // Use pending URL from localStorage if available, otherwise use URL param
-    const finalUrl = pendingUrl || urlParam;
-
-    if (finalUrl && mounted && !initialUrlProcessed.current) {
+    if (urlParam && mounted && !initialUrlProcessed.current) {
       initialUrlProcessed.current = true;
-      setUrlInput(finalUrl);
+      setUrlInput(urlParam);
 
-      // 刷新会重跑本逻辑（URL 参数仍在）：若同 URL 任务已被恢复则复用，避免重复建卡。
-      const existingTask = loadSavedTasks().find((t) => t.url === finalUrl);
-
-      if (autoStart) {
-        setTimeout(() => startDownload(finalUrl, existingTask?.id), 0);
-      } else {
-        // Create idle task
-        const ids = extractIds(finalUrl);
-        if (ids && !existingTask) {
-          const taskId = `${Date.now()}`;
-          const idleTask: DownloadTask = {
-            id: taskId,
-            url: finalUrl,
-            status: "idle",
-            progress: 0,
-            currentPage: 0,
-            totalPages: 0,
-            title: ids.id2,
-            id1: ids.id1,
-            id2: ids.id2,
-          };
-          setTimeout(
-            () => setTasks((prev) => [idleTask, ...prev]),
-            0,
-          );
-        }
-      }
+      const existingTask = loadSavedTasks().find((t) => t.url === urlParam);
+      setTimeout(() => startDownload(urlParam, existingTask?.id), 0);
     }
-  }, [mounted, searchParams, startDownload, initialUrl, autoStart, extractIds]);
+  }, [mounted, searchParams, startDownload]);
 
   if (!mounted) {
     return (
@@ -466,12 +364,7 @@ export default function FlipDownloaderClient({
           </span>
         </div>
       )}
-      <TaskList
-        tasks={tasks}
-        onRemove={removeTask}
-        onStartDownload={startDownload}
-        extractIds={extractIds}
-      />
+      <TaskList tasks={tasks} onStartDownload={startDownload} />
     </div>
   );
 }

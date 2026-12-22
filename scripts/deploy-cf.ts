@@ -21,7 +21,7 @@
  * 必须设 `OPEN_NEXT_DEPLOY=true`：新版 wrangler 在检测到 `open-next.config.ts` 的项目里
  * 会把 `wrangler deploy` 委托回 `opennextjs-cloudflare deploy`，不设这个哨兵会自我递归。
  *
- * 用法（对应 package.json 的 `deploy:cf`，需先完成 build + prune + inject-cron）：
+ * 用法（对应 package.json 的 `deploy:cf`，需先完成 build + prune）：
  *   tsx scripts/deploy-cf.ts
  * 其余参数原样透传给 wrangler，例如：tsx scripts/deploy-cf.ts --dry-run
  */

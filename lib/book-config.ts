@@ -1,20 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
 import { FlipPage, FlipConfig } from "@/lib/types";
 import { decryptPages } from "@/lib/decryption";
 import { buildThumbnailUrl } from "@/lib/utils";
 
-export interface BookConfig {
-  pages: string[]; // 原图 URL
-  thumbnails: string[]; // 缩略图 URL
-  title: string;
-  pageCount: number;
-  thumbnail?: string;
-  id1: string;
-  id2: string;
-}
-
 /**
- * 加载并解析 FlipHTML5 书籍配置
+ * Load and parse a FlipHTML5 book's config.js into page image URLs.
  */
 export async function loadBookConfig(
   id1: string,
@@ -48,10 +37,8 @@ export async function loadBookConfig(
   }
 
   const baseUrl = `https://online.fliphtml5.com/${id1}/${id2}/`;
-  //   console.log(pageData);
-  //   debugger;
+
   const imageUrls = pageData.map((p) => {
-    // debugger;
     const relativePath = p.n[0]
       .replace(/\\/g, "/")
       .replace("files/large/", "")
@@ -66,10 +53,9 @@ export async function loadBookConfig(
     return baseUrl + "files/large/" + relativePath;
   });
 
-  // 提取缩略图 URL 并构建完整路径
+  // Build thumbnail URLs
   const thumbnailUrls = pageData.map((p) => buildThumbnailUrl(p.t, id1, id2));
 
-  // 检查是否为加密书籍
   const isEncryptionBook = config.loadingConfig?.isEncryptionBook === true;
 
   return {
@@ -82,44 +68,6 @@ export async function loadBookConfig(
     firstPageThumb: pageData[0]?.t,
     isEncryptionBook,
   };
-}
-
-export function useBookConfig(id1: string, id2: string) {
-  const [config, setConfig] = useState<BookConfig | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadBookConfigWrapper = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const result = await loadBookConfig(id1, id2);
-
-      setConfig({
-        pages: result.imageUrls,
-        thumbnails: result.thumbnailUrls,
-        title: result.bookTitle,
-        pageCount: result.pages.length,
-        thumbnail: result.firstPageThumb,
-        id1,
-        id2,
-      });
-      setLoading(false);
-    } catch (err: any) {
-      console.error("Error loading book config:", err);
-      setError(err.message);
-      setLoading(false);
-    }
-  }, [id1, id2]);
-
-  useEffect(() => {
-    if (id1 && id2) {
-      loadBookConfigWrapper();
-    }
-  }, [id1, id2, loadBookConfigWrapper]);
-
-  return { config, loading, error, reload: loadBookConfigWrapper };
 }
 
 export function extractIdsFromUrl(urlStr: string) {

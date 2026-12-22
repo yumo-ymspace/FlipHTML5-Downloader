@@ -23,17 +23,10 @@ interface DownloadTask {
 
 interface TaskListProps {
   tasks: DownloadTask[];
-  onRemove: (id: string) => void;
   onStartDownload: (url: string, taskId: string) => void;
-  extractIds: (url: string) => { id1: string; id2: string } | null;
 }
 
-export default function TaskList({
-  tasks,
-  onRemove,
-  onStartDownload,
-  extractIds,
-}: TaskListProps) {
+export default function TaskList({ tasks, onStartDownload }: TaskListProps) {
   return (
     <div className="space-y-4">
       <AnimatePresence initial={false}>
@@ -41,9 +34,7 @@ export default function TaskList({
           <TaskCard
             key={task.id}
             task={task}
-            onRemove={onRemove}
             onStartDownload={onStartDownload}
-            extractIds={extractIds}
           />
         ))}
       </AnimatePresence>

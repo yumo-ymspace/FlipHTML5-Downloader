@@ -7,13 +7,10 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  X,
   FileText,
-  Eye,
   RefreshCw,
 } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
 import ProgressBar from "./ProgressBar";
 
 interface DownloadTask {
@@ -28,29 +25,22 @@ interface DownloadTask {
   pdfData?: jsPDF;
   imageUrls?: string[];
   pdfBlobUrl?: string;
-  id1?: string;
-  id2?: string;
-  canReadOnline?: boolean;
 }
 
 interface TaskCardProps {
   task: DownloadTask;
-  onRemove: (id: string) => void;
   onStartDownload: (url: string, taskId: string) => void;
-  extractIds: (url: string) => { id1: string; id2: string } | null;
 }
 
 export default function TaskCard({
   task,
-  onRemove,
   onStartDownload,
-  extractIds,
 }: TaskCardProps) {
   const handleDownloadPdf = () => {
+    const safe = task.title.replace(/[/\\?%*:|"<>]/g, "_") || "book";
     if (task.pdfBlobUrl) {
       const link = document.createElement("a");
       link.href = task.pdfBlobUrl;
-      const safe = task.title.replace(/[/\\?%*:|"<>]/g, "_") || "book";
       link.download = `${safe}.pdf`;
       link.style.display = "none";
       document.body.appendChild(link);
@@ -59,7 +49,6 @@ export default function TaskCard({
         document.body.removeChild(link);
       }, 100);
     } else if (task.pdfData) {
-      const safe = task.title.replace(/[/\\?%*:|"<>]/g, "_") || "book";
       task.pdfData.save(`${safe}.pdf`);
     }
   };
@@ -107,12 +96,6 @@ export default function TaskCard({
                 )}
               </div>
             </div>
-            {/* <button
-              onClick={() => onRemove(task.id)}
-              className="p-2 hover:bg-[var(--color-bg)] rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button> */}
           </div>
 
           <ProgressBar progress={task.progress} status={task.status} />
@@ -120,7 +103,7 @@ export default function TaskCard({
 
         {/* Right: Action Buttons */}
         {task.status === "idle" && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 lg:flex lg:shrink-0">
+          <div className="lg:shrink-0">
             <button
               onClick={() => onStartDownload(task.url, task.id)}
               className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:shadow-lg active:scale-95 transition-all"
@@ -129,21 +112,11 @@ export default function TaskCard({
               <span className="hidden sm:inline">Start PDF Conversion</span>
               <span className="sm:hidden">Convert</span>
             </button>
-            <Link
-              href={`/read/${extractIds(task.url)?.id1}_${extractIds(task.url)?.id2}`}
-              target="_blank"
-              className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-white border-2 border-[var(--color-border)] text-[var(--color-secondary)] text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:border-[var(--color-secondary)] hover:shadow-md active:scale-95 transition-all"
-            >
-              <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span className="hidden sm:inline">Read Online</span>
-              <span className="sm:hidden">Read</span>
-            </Link>
-
           </div>
         )}
 
         {(task.status === "processing" || task.status === "loading") && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 lg:flex lg:shrink-0">
+          <div className="lg:shrink-0">
             <button
               disabled
               className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 opacity-50 cursor-not-allowed"
@@ -152,17 +125,6 @@ export default function TaskCard({
               <span className="hidden sm:inline">Download PDF</span>
               <span className="sm:hidden">Download</span>
             </button>
-            {task.canReadOnline && (
-              <Link
-                href={`/read/${task.id1}_${task.id2}`}
-                target="_blank"
-                className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-white border-2 border-[var(--color-border)] text-[var(--color-secondary)] text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:border-[var(--color-secondary)] hover:shadow-md active:scale-95 transition-all"
-              >
-                <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span className="hidden sm:inline">Read Online</span>
-                <span className="sm:hidden">Read</span>
-              </Link>
-            )}
           </div>
         )}
 
@@ -180,7 +142,7 @@ export default function TaskCard({
         )}
 
         {task.status === "done" && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 lg:flex lg:shrink-0">
+          <div className="lg:shrink-0">
             <button
               onClick={handleDownloadPdf}
               className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:shadow-lg active:scale-95 transition-all"
@@ -189,16 +151,6 @@ export default function TaskCard({
               <span className="hidden sm:inline">Download PDF</span>
               <span className="sm:hidden">Download</span>
             </button>
-            <Link
-              href={`/read/${task.id1}_${task.id2}`}
-              target="_blank"
-              className="w-full lg:w-auto px-3 sm:px-4 py-3 sm:py-3.5 bg-white border-2 border-[var(--color-border)] text-[var(--color-secondary)] text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 hover:border-[var(--color-secondary)] hover:shadow-md active:scale-95 transition-all"
-            >
-              <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span className="hidden sm:inline">Read Online</span>
-              <span className="sm:hidden">Read</span>
-            </Link>
-
           </div>
         )}
       </div>

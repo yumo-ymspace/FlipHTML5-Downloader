@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import "./globals.css"; // Global styles
 import LayoutShell from "@/components/LayoutShell";
-import Analytics from "@/components/Analytics";
 
 export const metadata: Metadata = {
   title: {
@@ -100,7 +99,6 @@ export default function RootLayout({
         className="bg-[var(--color-bg)] font-body antialiased flex flex-col min-h-screen"
       >
         <LayoutShell>{children}</LayoutShell>
-        <Analytics />
         <Toaster position="top-center" richColors />
       </body>
     </html>
