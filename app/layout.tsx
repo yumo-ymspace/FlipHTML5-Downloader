@@ -83,6 +83,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta
+          name="google-site-verification"
+          content="QCsWKNVR3PEe7cNdqsmrhRw0uV7shSJD0zD6GffGgTs"
+        />
         <meta name="yandex-verification" content="e647953438a9f448" />
         <meta name="msvalidate.01" content="36F36D784E65ACD735FA9D567AF15F1D" />
         <meta
