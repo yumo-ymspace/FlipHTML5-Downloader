@@ -54,7 +54,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="https://github.com/nyr-github/fliphtml5-downloader"
+                  href="https://github.com/yumo-ymspace/FlipHTML5-Downloader"
                   className="text-gray-300 hover:text-white transition-colors"
                 >
                   Github
