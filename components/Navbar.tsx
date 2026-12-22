@@ -10,7 +10,6 @@ import {
   Search,
   Menu,
   X,
-  AppWindowIcon,
   HelpCircle,
   Clock,
   ChevronDown,
@@ -42,11 +41,6 @@ export default function Navbar() {
       name: "Reading History",
       href: "/history",
       icon: Clock,
-    },
-    {
-      name: "All Apps",
-      href: "/all-apps",
-      icon: AppWindowIcon,
     },
   ];
 

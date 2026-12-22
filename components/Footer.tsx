@@ -54,33 +54,11 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/all-apps"
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  All Apps
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="https://github.com/nyr-github/fliphtml5-downloader"
                   className="text-gray-300 hover:text-white transition-colors"
                 >
                   Github
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://aibesttop.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Listed on AIBestTop
-                </a>
-              </li>
-              <li>
-                <a href="https://seojuice.com" target="_blank">
-                  SEOJuice
-                </a>
               </li>
             </ul>
           </div>
@@ -92,11 +70,6 @@ export default function Footer() {
               <li>
                 <a href="mailto:yumo@ymspace.dev" className="text-gray-300 hover:text-white transition-colors">
                   Contact Support
-                </a>
-              </li>
-              <li>
-                <a href="https://www.aidirectori.es/ai-tools/fliphtml5-downloader" target="_blank">
-                  Featured on AI Directories
                 </a>
               </li>
             </ul>
