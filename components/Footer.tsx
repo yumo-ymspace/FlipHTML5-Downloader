@@ -7,14 +7,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[#2f3559] via-[#343b66] to-[#3f3568] text-white mt-auto">
-      {/* Soft pastel glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#ff9a6c] opacity-20 blur-3xl" />
-        <div className="absolute right-0 -bottom-28 h-72 w-72 rounded-full bg-[#b8a4ff] opacity-20 blur-3xl" />
-        <div className="absolute left-1/2 top-0 h-48 w-48 rounded-full bg-[#8fe0c5] opacity-10 blur-3xl" />
-      </div>
-
+    <footer className="relative overflow-hidden bg-[var(--color-secondary)] text-white mt-auto">
       <div className="relative max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Developer Info */}

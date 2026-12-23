@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 
+/* Inter (variable, self-hosted from public/fonts — no Google Fonts) */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     /* Brand */
@@ -70,8 +79,7 @@
 
   body {
     font-family:
-      var(--font-source-sans), "Source Sans 3", -apple-system, BlinkMacSystemFont,
-      sans-serif;
+      "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
@@ -112,20 +120,12 @@
     text-wrap: balance;
   }
 
-  .font-display {
-    font-family:
-      var(--font-playfair), "Playfair Display", Georgia, serif;
-  }
-
-  .font-body {
-    font-family:
-      var(--font-source-sans), "Source Sans 3", -apple-system, BlinkMacSystemFont,
-      sans-serif;
-  }
-
+  /* All type uses Inter (see @font-face above). */
+  .font-display,
+  .font-body,
   .font-mono {
     font-family:
-      var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+      "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   .glass {
@@ -139,48 +139,6 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .gradient-mesh {
-    background:
-      radial-gradient(
-        at 6% 0%,
-        rgba(255, 181, 143, 0.34) 0px,
-        transparent 44%
-      ),
-      radial-gradient(
-        at 94% 4%,
-        rgba(188, 171, 255, 0.26) 0px,
-        transparent 46%
-      ),
-      radial-gradient(
-        at 84% 88%,
-        rgba(150, 226, 200, 0.24) 0px,
-        transparent 46%
-      ),
-      radial-gradient(
-        at 12% 92%,
-        rgba(255, 217, 158, 0.24) 0px,
-        transparent 44%
-      ),
-      radial-gradient(
-        at 50% 45%,
-        rgba(255, 229, 236, 0.22) 0px,
-        transparent 55%
-      );
-  }
-
-  .text-gradient {
-    background: linear-gradient(
-      112deg,
-      #ee6a3c 0%,
-      #ef8a72 28%,
-      #d97a9f 58%,
-      #8d7bec 100%
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 
   .hover-lift {
@@ -198,31 +156,8 @@
   }
 
   .skeleton {
-    background: linear-gradient(
-      90deg,
-      rgba(244, 239, 234, 0.6) 20%,
-      rgba(255, 255, 255, 0.95) 40%,
-      rgba(255, 243, 234, 0.7) 60%,
-      rgba(244, 239, 234, 0.6) 80%
-    );
-    background-size: 220% 100%;
-    animation: shimmer 1.6s linear infinite;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(64px);
-    opacity: 0.55;
-    animation: float-slow 16s ease-in-out infinite;
-  }
-
-  .animate-float-slow {
-    animation: float-slow 16s ease-in-out infinite;
-  }
-
-  .animate-float-slower {
-    animation: float-slow 22s ease-in-out infinite reverse;
+    background: var(--color-bg-warm);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -259,31 +194,13 @@
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: 180% 0;
-  }
-  100% {
-    background-position: -80% 0;
-  }
-}
-
-@keyframes float-slow {
+@keyframes skeleton-pulse {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
   }
   50% {
-    transform: translate3d(0, -22px, 0) scale(1.04);
-  }
-}
-
-@keyframes progress-sheen {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(220%);
+    opacity: 1;
   }
 }
 
@@ -311,18 +228,6 @@
   100% {
     transform: scale(1);
     opacity: 1;
-  }
-}
-
-@keyframes soft-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
   }
 }
 

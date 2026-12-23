@@ -48,7 +48,7 @@ export default function Navbar() {
             <span className="font-display text-base sm:text-xl font-bold tracking-tight text-[var(--color-text)]">
               FlipHTML5
             </span>
-            <span className="font-display text-base sm:text-xl font-semibold text-gradient ml-1">
+            <span className="font-display text-base sm:text-xl font-semibold text-[var(--color-primary)] ml-1">
               Downloader
             </span>
           </div>
@@ -73,7 +73,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-[var(--color-pastel-peach)] via-white to-[var(--color-pastel-lavender)] shadow-sm ring-1 ring-[var(--color-primary)]/10"
+                    className="absolute inset-0 rounded-xl bg-[var(--color-primary-soft)] shadow-sm ring-1 ring-[var(--color-primary)]/10"
                     transition={{ type: "spring", bounce: 0.15, duration: 0.45 }}
                   />
                 )}

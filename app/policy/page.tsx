@@ -18,17 +18,6 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="relative min-h-screen bg-[var(--color-bg)] overflow-x-hidden">
-      {/* Background gradient mesh */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden gradient-mesh" />
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none overflow-hidden"
-      >
-        <div className="orb -left-24 top-24 h-64 w-64 bg-[var(--color-pastel-lavender)]" />
-        <div className="orb -right-24 top-40 h-72 w-72 bg-[var(--color-pastel-peach)] animate-float-slower" />
-        <div className="orb bottom-16 left-1/4 h-56 w-56 bg-[var(--color-pastel-sky)] opacity-35" />
-      </div>
-
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
         {/* Header */}
         <div className="mb-8 sm:mb-10">
@@ -40,7 +29,7 @@ export default function PrivacyPolicyPage() {
             Legal · Privacy
           </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-3">
-            Privacy <span className="text-gradient">Policy</span>
+            Privacy <span className="text-[var(--color-primary)]">Policy</span>
           </h1>
           <p className="text-[var(--color-text-muted)] text-sm">
             Last updated: April 28, 2026

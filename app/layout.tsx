@@ -1,29 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Source_Sans_3, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
-import "./globals.css"; // Global styles
+import "./globals.css"; // Global styles (Inter via @font-face in globals.css)
 import LayoutShell from "@/components/LayoutShell";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-playfair",
-  weight: ["400", "500", "600", "700"],
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-source-sans",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains",
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -102,12 +80,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${playfair.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href="/fonts/Inter-Variable.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
         <meta
           name="google-site-verification"
           content="QCsWKNVR3PEe7cNdqsmrhRw0uV7shSJD0zD6GffGgTs"

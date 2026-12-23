@@ -16,21 +16,6 @@ export default function UrlInput({ value, onChange, onSubmit }: UrlInputProps) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 shadow-[0_18px_40px_-24px_rgba(52,45,74,0.28)] p-3 sm:p-4 md:p-5 transition-shadow duration-300 focus-within:shadow-[0_24px_54px_-22px_rgba(238,106,60,0.35)]">
-      {/* Pastel gradient hairline */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#ffb38a] via-[#c9b8ff] to-[#9fe3d0]"
-      />
-      {/* Soft corner wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--color-pastel-lavender)] opacity-55 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -left-16 h-40 w-40 rounded-full bg-[var(--color-pastel-mint)] opacity-45 blur-2xl"
-      />
-
       <div className="relative flex items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl bg-[var(--color-bg)]/85 border-2 border-[var(--color-border-light)] focus-within:bg-white focus-within:border-[var(--color-primary)]/35 transition-colors duration-200">
         <div className="pl-2.5 sm:pl-4">
           <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[var(--color-pastel-peach)] text-[var(--color-primary-dark)]">
@@ -50,7 +35,7 @@ export default function UrlInput({ value, onChange, onSubmit }: UrlInputProps) {
           onClick={onSubmit}
           disabled={!hasValue}
           aria-label="Convert to PDF"
-          className="group/btn relative mr-2 sm:mr-3 flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white shadow-[0_8px_20px_-8px_rgba(238,106,60,0.8)] transition-all duration-200 hover:brightness-105 active:scale-95 disabled:opacity-35 disabled:grayscale disabled:shadow-none disabled:active:scale-100"
+          className="group/btn relative mr-2 sm:mr-3 flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white shadow-[0_8px_20px_-8px_rgba(238,106,60,0.8)] transition-all duration-200 hover:bg-[var(--color-primary-dark)] active:scale-95 disabled:opacity-35 disabled:grayscale disabled:shadow-none disabled:active:scale-100"
         >
           <ArrowRight
             className="h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-200 group-hover/btn:translate-x-0.5"

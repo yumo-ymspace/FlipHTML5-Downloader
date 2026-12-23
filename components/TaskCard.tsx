@@ -34,17 +34,14 @@ interface TaskCardProps {
 
 const surfaceByStatus: Record<DownloadTask["status"], string> = {
   idle: "bg-white/85 border-[var(--color-border-light)]",
-  loading:
-    "bg-gradient-to-br from-white via-white to-[var(--color-pastel-peach)]/70 border-[var(--color-primary)]/15",
-  processing:
-    "bg-gradient-to-br from-white via-white to-[var(--color-pastel-peach)]/70 border-[var(--color-primary)]/15",
-  done: "bg-gradient-to-br from-white via-white to-[var(--color-pastel-mint)]/80 border-[var(--color-success)]/15",
-  error:
-    "bg-gradient-to-br from-white via-white to-[var(--color-pastel-rose)]/80 border-[var(--color-error)]/15",
+  loading: "bg-white border-[var(--color-primary)]/15",
+  processing: "bg-white border-[var(--color-primary)]/15",
+  done: "bg-white border-[var(--color-success)]/15",
+  error: "bg-white border-[var(--color-error)]/15",
 };
 
 const primaryButtonClass =
-  "w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 sm:py-3.5 bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] text-white text-xs sm:text-sm font-bold shadow-[0_8px_18px_-10px_rgba(238,106,60,0.9)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_10px_22px_-10px_rgba(238,106,60,0.9)] active:scale-[0.97]";
+  "w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 sm:py-3.5 bg-[var(--color-primary)] text-white text-xs sm:text-sm font-bold shadow-[0_8px_18px_-10px_rgba(238,106,60,0.9)] transition-all duration-200 hover:bg-[var(--color-primary-dark)] hover:shadow-[0_10px_22px_-10px_rgba(238,106,60,0.9)] active:scale-[0.97]";
 
 export default function TaskCard({
   task,
